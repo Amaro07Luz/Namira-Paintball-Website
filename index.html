@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NAMIRA Paintball - Adrenalina, Estratégia e Diversão. Organização de jogos de paintball, team buildings, aniversários e eventos personalizados em Cabo Verde.">
+    <title>NAMIRA Paintball | Jogos, Team Buildings e Eventos de Aventura</title>
+    
+    <style>
+        /* ========== CSS RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #c41e3a;
+            --color-secondary: #2d5016;
+            --color-dark: #1a1a1a;
+            --color-gray: #333;
+            --color-light-gray: #f5f5f5;
+            --color-white: #ffffff;
+            --color-accent: #ff6b35;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-gray);
+            background: var(--color-white);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            height: 50px;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled .nav-logo {
+            height: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--color-white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--color-white);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(45, 80, 22, 0.15) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .paint-splash {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.2;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .paint-splash-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--color-primary);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .paint-splash-2 {
+            width: 250px;
+            height: 250px;
+            background: var(--color-secondary);
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .paint-splash-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--color-accent);
+            top: 50%;
+            right: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero-logo {
+            max-width: 250px;
+            margin: 0 auto 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-title .highlight {
+            color: var(--color-primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about {
+            background: var(--color-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: var(--color-white);
+            box-shadow: 0 5px 20px rgba(196, 30, 58, 0.2);
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .highlight-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .highlight-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .highlight-card p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* ========== TARGET AUDIENCES SECTION ========== */
+        .audiences {
+            background: var(--color-light-gray);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .audience-card {
+            background: var(--color-white);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .audience-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.2);
+        }
+
+        .audience-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--color-white);
+        }
+
+        .audience-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--color-dark);
+        }
+
+        .audience-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ========== SERVICES SECTION ========== */
+        .services {
+            background: var(--color-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: var(--color-white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card .icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--color-dark);
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .custom-events-box {
+            background: linear-gradient(135deg, var(--color-secondary), #3d6b21);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            color: var(--color-white);
+            box-shadow: 0 10px 40px rgba(45, 80, 22, 0.3);
+        }
+
+        .custom-events-box h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .custom-events-box p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* ========== CAMPOS SECTION ========== */
+        .campos {
+            background: var(--color-light-gray);
+        }
+
+        .campos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .campo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+            height: 400px;
+        }
+
+        .campo-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .campo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .campo-card:hover .campo-image {
+            transform: scale(1.1);
+        }
+
+        .campo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.95), transparent);
+            padding: 40px 30px 30px;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .campo-card:hover .campo-overlay {
+            padding-bottom: 40px;
+        }
+
+        .campo-overlay h3 {
+            font-size: 1.8rem;
+            color: var(--color-white);
+            margin-bottom: 10px;
+        }
+
+        .campo-overlay p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        /* ========== PRICING SECTION ========== */
+        .pricing {
+            background: var(--color-white);
+        }
+
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-tab {
+            padding: 15px 30px;
+            background: var(--color-light-gray);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .pricing-tab.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        .pricing-tab:hover {
+            border-color: var(--color-primary);
+        }
+
+        .pricing-content {
+            display: none;
+        }
+
+        .pricing-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-card {
+            background: var(--color-white);
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-primary);
+            border-width: 3px;
+            transform: scale(1.05);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .pricing-title {
+            font-size: 1.5rem;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .pricing-description {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--color-primary);
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .pricing-info {
+            background: var(--color-light-gray);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .pricing-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--color-dark);
+        }
+
+        .pricing-info ul {
+            list-style: none;
+        }
+
+        .pricing-info li {
+            padding: 8px 0;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* ========== TEAM BUILDING SECTION ========== */
+        .team-building {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        .team-building .section-title {
+            color: var(--color-white);
+        }
+
+        .team-building-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .team-building-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .team-building-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .tb-feature {
+            text-align: center;
+        }
+
+        .tb-feature .icon {
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .tb-feature h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .tb-feature p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* ========== WHY CHOOSE US SECTION ========== */
+        .why-choose {
+            background: var(--color-light-gray);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            background: var(--color-white);
+            padding: 35px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .why-card .icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--color-white);
+        }
+
+        .why-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--color-dark);
+        }
+
+        .why-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ========== GALLERY SECTION ========== */
+        .gallery {
+            background: var(--color-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            height: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(196, 30, 58, 0.8));
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: var(--color-white);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* ========== FINAL CTA SECTION ========== */
+        .final-cta {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .final-cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .final-cta .hero-buttons {
+            animation: none;
+        }
+
+        .final-cta .btn-secondary {
+            background: var(--color-white);
+            color: var(--color-primary);
+            border: 2px solid var(--color-white);
+        }
+
+        .final-cta .btn-secondary:hover {
+            background: transparent;
+            color: var(--color-white);
+        }
+
+        /* ========== CONTACT SECTION ========== */
+        .contact {
+            background: var(--color-white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+
+        .contact-info p {
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.3rem;
+        }
+
+        .contact-item div h4 {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 3px;
+        }
+
+        .contact-item div p {
+            font-size: 1rem;
+            color: var(--color-dark);
+            margin: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .contact-form {
+            background: var(--color-light-gray);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--color-white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: #1a1a1a;
+            color: var(--color-white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--color-white);
+        }
+
+        .footer-logo {
+            max-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ========== SCROLL REVEAL ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(26, 26, 26, 0.98);
+                width: 100%;
+                padding: 40px 0;
+                transition: var(--transition);
+                gap: 25px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-text {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .pricing-tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .pricing-tab {
+                text-align: center;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-text {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .campos-grid,
+            .pricing-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .final-cta p {
+                font-size: 1.1rem;
+            }
+
+            .custom-events-box {
+                padding: 30px 20px;
+            }
+
+            .custom-events-box h3 {
+                font-size: 1.5rem;
+            }
+
+            .custom-events-box p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <img src="images/logo.jpeg" alt="NAMIRA Paintball Logo" class="nav-logo">
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link">Início</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre Nós</a></li>
+                <li><a href="#campos" class="nav-link">Campos</a></li>
+                <li><a href="#precos" class="nav-link">Preçário</a></li>
+                <li><a href="#servicos" class="nav-link">Experiências</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="inicio">
+        <div class="paint-splash paint-splash-1"></div>
+        <div class="paint-splash paint-splash-2"></div>
+        <div class="paint-splash paint-splash-3"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Adrenalina, <span class="highlight">Estratégia</span> e Diversão em Cada Jogo
+            </h1>
+            <p class="hero-text">
+                Organização de jogos de paintball, team buildings, aniversários e eventos personalizados. Viva experiências únicas e inesquecíveis!
+            </p>
+            <div class="hero-buttons">
+                <a href="#precos" class="btn btn-primary">Ver Preçário</a>
+                <a href="#campos" class="btn btn-secondary">Explorar Campos</a>
+                <a href="#contacto" class="btn btn-secondary">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section about" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre a NAMIRA Paintball</h2>
+            <p class="section-subtitle">5 anos a criar momentos de adrenalina, diversão e aventura</p>
+            
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <p>A NAMIRA Paintball é uma empresa que se dedica há cinco anos à prestação de serviços na área de entretenimento, lazer e organização de eventos, oferecendo alternativas aos que procuram por atividades recreativas de aventura que contribuam para a sua saúde e bem-estar.</p>
+                    
+                    <p>A nova Gerência de NAMIRA pretende se posicionar principalmente como uma organizadora de eventos e identificou os seguintes públicos-alvo, cada um com suas especificidades:</p>
+                    
+                    <p style="margin-top: 20px; font-size: 0.95rem; line-height: 1.9;">
+                        • <strong>Jovens e Adolescentes</strong> - muita disponibilidade para a prática, mas pouco poder de compra<br>
+                        • <strong>Adultos Profissionais</strong> - pouca disponibilidade para se organizar em grupo, mas com algum poder de compra<br>
+                        • <strong>Particulares com demandas de eventos</strong> – apresentam um perfil heterogéneo<br>
+                        • <strong>Empresas e Entidades Públicas</strong> - bom poder de compra mas com poderosos gatekeepers<br>
+                        • <strong>Forças de Segurança e Empresas de Segurança Privada</strong> – têm necessidades específicas de treinamento
+                    </p>
+                    
+                    <p>Para conseguir se posicionar como uma organizadora de eventos com visibilidade, a empresa terá que criar profundas sinergias com os atletas e organizações desportivas que se dedicam ao PAINTBALL, de forma a promover a prática do desporto e criar apetite para os seus eventos.</p>
+                </div>
+                
+                <div class="about-highlights reveal">
+                    <div class="highlight-card">
+                        <div class="icon">🎯</div>
+                        <h3>5 Anos</h3>
+                        <p>De experiência no mercado</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">⚡</div>
+                        <h3>Aventura</h3>
+                        <p>Eventos de lazer e adrenalina</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">🎪</div>
+                        <h3>Organização</h3>
+                        <p>Jogos e eventos personalizados</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">💪</div>
+                        <h3>Bem-Estar</h3>
+                        <p>Saúde, diversão e convívio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TARGET AUDIENCES SECTION ========== -->
+    <section class="section audiences" id="publicos">
+        <div class="container">
+            <h2 class="section-title">Nossos Públicos-Alvo</h2>
+            <p class="section-subtitle">Experiências adaptadas para diferentes perfis</p>
+            
+            <div class="audience-grid">
+                <div class="audience-card reveal">
+                    <div class="audience-icon">👦</div>
+                    <h3>Jovens e Adolescentes</h3>
+                    <p>Experiências de aventura e diversão para grupos jovens com muita energia e vontade de se divertir.</p>
+                </div>
+                
+                <div class="audience-card reveal">
+                    <div class="audience-icon">👔</div>
+                    <h3>Adultos Profissionais</h3>
+                    <p>Momentos de lazer e descontração para profissionais que procuram fugir da rotina com atividades emocionantes.</p>
+                </div>
+                
+                <div class="audience-card reveal">
+                    <div class="audience-icon">🎉</div>
+                    <h3>Particulares com Eventos</h3>
+                    <p>Soluções personalizadas para aniversários, despedidas de solteiro e eventos especiais.</p>
+                </div>
+                
+                <div class="audience-card reveal">
+                    <div class="audience-icon">🏢</div>
+                    <h3>Empresas e Entidades</h3>
+                    <p>Team buildings, eventos corporativos e atividades para fortalecer equipas e melhorar a comunicação.</p>
+                </div>
+                
+                <div class="audience-card reveal">
+                    <div class="audience-icon">🛡️</div>
+                    <h3>Forças de Segurança</h3>
+                    <p>Treinos táticos e ações específicas para forças de segurança e empresas com necessidades de formação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section class="section services" id="servicos">
+        <div class="container">
+            <h2 class="section-title">Experiências NAMIRA</h2>
+            <p class="section-subtitle">Organizamos jogos e eventos inesquecíveis</p>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="icon">🎯</div>
+                    <h3>Jogos Recreativos</h3>
+                    <p>Sessões de paintball para grupos que querem viver momentos de adrenalina e diversão pura em ambientes controlados e seguros.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">🤝</div>
+                    <h3>Team Buildings</h3>
+                    <p>Atividades corporativas desenhadas para fortalecer o espírito de equipa, melhorar a comunicação e criar laços entre colaboradores.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">🎂</div>
+                    <h3>Aniversários</h3>
+                    <p>Organizamos festas de aniversário únicas e memoráveis, especialmente para crianças e jovens, com toda a logística incluída.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">👥</div>
+                    <h3>Eventos para Grupos</h3>
+                    <p>Experiências personalizadas para grupos de amigos, famílias ou colegas que procuram uma alternativa diferente de lazer.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">🎪</div>
+                    <h3>Eventos Privados</h3>
+                    <p>Despedidas de solteiro, eventos especiais e celebrações adaptadas às suas necessidades e desejos.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">🏢</div>
+                    <h3>Experiências Empresariais</h3>
+                    <p>Ações orientadas para empresas e entidades que procuram atividades de integração, formação e desenvolvimento de equipas.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">🛡️</div>
+                    <h3>Treinos Específicos</h3>
+                    <p>Ações e treinos táticos desenhados para forças de segurança e empresas de segurança privada com necessidades específicas.</p>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="icon">⚡</div>
+                    <h3>Experiências para Equipas</h3>
+                    <p>Jogos estratégicos e competitivos que promovem a liderança, a colaboração e a resolução de problemas em equipa.</p>
+                </div>
+            </div>
+            
+            <div class="custom-events-box reveal">
+                <h3>🎯 Quer organizar um Team Building ou outro evento personalizado?</h3>
+                <p>Entre em contacto connosco para criarmos uma proposta à medida das suas necessidades e expectativas. Trabalhamos consigo para criar experiências únicas e memoráveis!</p>
+                <a href="#contacto" class="btn btn-secondary">Contacte-nos Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CAMPOS SECTION ========== -->
+    <section class="section campos" id="campos">
+        <div class="container">
+            <h2 class="section-title">Nossos Campos de Jogo</h2>
+            <p class="section-subtitle">Diferentes ambientes para experiências únicas</p>
+            
+            <div class="campos-grid">
+                <div class="campo-card reveal">
+                    <img src="images/campo-lem-dias.jpeg" alt="Campo Lem Dias" class="campo-image">
+                    <div class="campo-overlay">
+                        <div>
+                            <h3>Lem Dias</h3>
+                            <p>Campo outdoor com terreno natural e obstáculos estratégicos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="campo-card reveal">
+                    <img src="images/campo-gimno.jpeg" alt="Campo Gimno Desportivo" class="campo-image">
+                    <div class="campo-overlay">
+                        <div>
+                            <h3>Gimno Desportivo</h3>
+                            <p>Espaço coberto ideal para aniversários e eventos especiais</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="campo-card reveal">
+                    <img src="images/campo-rui-vaz.jpeg" alt="Campo Rui Vaz" class="campo-image">
+                    <div class="campo-overlay">
+                        <div>
+                            <h3>Rui Vaz</h3>
+                            <p>Ambiente versátil com diferentes zonas de combate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING SECTION ========== -->
+    <section class="section pricing" id="precos">
+        <div class="container">
+            <h2 class="section-title">Preçário</h2>
+            <p class="section-subtitle">Escolha o pack ideal para a sua experiência</p>
+            
+            <div class="pricing-tabs">
+                <button class="pricing-tab active" data-tab="tab1">São Martinho & Rui Vaz</button>
+                <button class="pricing-tab" data-tab="tab2">Aniversários Gimno</button>
+                <button class="pricing-tab" data-tab="tab3">Campo Gimno - Chã d'Areia</button>
+            </div>
+            
+            <!-- Tab 1: São Martinho & Rui Vaz -->
+            <div class="pricing-content active" id="tab1">
+                <h3 style="text-align: center; margin-bottom: 30px; font-size: 1.8rem; color: var(--color-dark);">
+                    Jogos - São Martinho e Rui Vaz
+                </h3>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card featured reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack Inicial</h4>
+                            <div class="pricing-price">1.500$00</div>
+                            <p class="pricing-description">150 bolas + Equipamento Básico</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>150 bolas de paintball</li>
+                            <li>Capacete de proteção</li>
+                            <li>Marcador profissional</li>
+                            <li>Colete de proteção</li>
+                            <li>Instruções de segurança</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar Agora</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>📦 Recargas de Bolas</h4>
+                    <ul>
+                        <li><strong>25 bolas</strong> - 200$00</li>
+                        <li><strong>50 bolas</strong> - 400$00</li>
+                        <li><strong>100 bolas</strong> - 700$00</li>
+                        <li><strong>500 bolas</strong> - 3.000$00 (ideal para grupos)</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>🎽 Equipamento Complementar</h4>
+                    <ul>
+                        <li><strong>Macacão, pescoceira e luvas</strong> - 200$00</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>ℹ️ Informações Importantes</h4>
+                    <ul>
+                        <li><strong>Grupo mínimo:</strong> 12 pessoas</li>
+                        <li>Equipamento básico incluído: Capacete, Marcador e Colete</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tab 2: Aniversários Gimno -->
+            <div class="pricing-content" id="tab2">
+                <h3 style="text-align: center; margin-bottom: 30px; font-size: 1.8rem; color: var(--color-dark);">
+                    Aniversários de Crianças - Campo Gimno
+                </h3>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 100 Bolas - 10 Crianças</h4>
+                            <div class="pricing-price">7.000$00</div>
+                            <p class="pricing-description">100 bolas por criança (1.000 bolas)</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Até 10 crianças</li>
+                            <li>1.000 bolas no total</li>
+                            <li>Equipamento básico incluído</li>
+                            <li>Instrutor dedicado</li>
+                            <li>Espaço seguro e coberto</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar Festa</a>
+                    </div>
+                    
+                    <div class="pricing-card featured reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 100 Bolas - 15 Crianças</h4>
+                            <div class="pricing-price">10.000$00</div>
+                            <p class="pricing-description">100 bolas por criança (1.500 bolas)</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Até 15 crianças</li>
+                            <li>1.500 bolas no total</li>
+                            <li>Equipamento básico incluído</li>
+                            <li>Instrutor dedicado</li>
+                            <li>Espaço seguro e coberto</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar Festa</a>
+                    </div>
+                    
+                    <div class="pricing-card reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 200 Bolas - 10 Crianças</h4>
+                            <div class="pricing-price">12.000$00</div>
+                            <p class="pricing-description">200 bolas por criança (2.000 bolas)</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Até 10 crianças</li>
+                            <li>2.000 bolas no total</li>
+                            <li>Equipamento básico incluído</li>
+                            <li>Instrutor dedicado</li>
+                            <li>Espaço seguro e coberto</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar Festa</a>
+                    </div>
+                    
+                    <div class="pricing-card reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 200 Bolas - 15 Crianças</h4>
+                            <div class="pricing-price">15.000$00</div>
+                            <p class="pricing-description">200 bolas por criança (3.000 bolas)</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Até 15 crianças</li>
+                            <li>3.000 bolas no total</li>
+                            <li>Equipamento básico incluído</li>
+                            <li>Instrutor dedicado</li>
+                            <li>Espaço seguro e coberto</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar Festa</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>📦 Recargas de Bolas</h4>
+                    <ul>
+                        <li><strong>100 bolas</strong> - 700$00</li>
+                        <li><strong>500 bolas</strong> - 3.000$00</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>🎽 Equipamento</h4>
+                    <ul>
+                        <li><strong>Equipamento Básico:</strong> Capacete, Marcador e Colete — INCLUÍDO</li>
+                        <li><strong>Equipamento Complementar:</strong> Macacão, Pescoceira e Luvas - 200$00 cada jogador</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tab 3: Gimno Chã d'Areia -->
+            <div class="pricing-content" id="tab3">
+                <h3 style="text-align: center; margin-bottom: 30px; font-size: 1.8rem; color: var(--color-dark);">
+                    Jogos - Campo Gimno - Chã d'Areia
+                </h3>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 1</h4>
+                            <div class="pricing-price">550$00</div>
+                            <p class="pricing-description">50 bolas + Equipamento Básico</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>50 bolas de paintball</li>
+                            <li>Capacete de proteção</li>
+                            <li>Marcador profissional</li>
+                            <li>Colete de proteção</li>
+                            <li>Instruções de segurança</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar</a>
+                    </div>
+                    
+                    <div class="pricing-card reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 2</h4>
+                            <div class="pricing-price">800$00</div>
+                            <p class="pricing-description">100 bolas + Equipamento Básico</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>100 bolas de paintball</li>
+                            <li>Capacete de proteção</li>
+                            <li>Marcador profissional</li>
+                            <li>Colete de proteção</li>
+                            <li>Instruções de segurança</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar</a>
+                    </div>
+                    
+                    <div class="pricing-card featured reveal">
+                        <div class="pricing-header">
+                            <h4 class="pricing-title">Pack 3</h4>
+                            <div class="pricing-price">1.500$00</div>
+                            <p class="pricing-description">250 bolas + Equipamento Básico</p>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>250 bolas de paintball</li>
+                            <li>Capacete de proteção</li>
+                            <li>Marcador profissional</li>
+                            <li>Colete de proteção</li>
+                            <li>Instruções de segurança</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-primary" style="width: 100%;">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>📦 Recargas de Bolas</h4>
+                    <ul>
+                        <li><strong>25 bolas</strong> - 200$00</li>
+                        <li><strong>50 bolas</strong> - 400$00</li>
+                        <li><strong>100 bolas</strong> - 700$00</li>
+                        <li><strong>500 bolas</strong> - 3.000$00 (ideal para grupos)</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>🎽 Equipamento</h4>
+                    <ul>
+                        <li><strong>Equipamento Básico:</strong> Capacete, Marcador e Colete - 200$00</li>
+                        <li><strong>Equipamento Complementar:</strong> Macacão, Pescoceira e Luvas - 200$00</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-info reveal">
+                    <h4>ℹ️ Informações Importantes</h4>
+                    <ul>
+                        <li><strong>Grupo mínimo:</strong> 8 pessoas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEAM BUILDING SECTION ========== -->
+    <section class="section team-building">
+        <div class="container">
+            <h2 class="section-title">Team Building & Eventos Corporativos</h2>
+            <div class="team-building-content">
+                <p class="reveal">
+                    A NAMIRA Paintball organiza team buildings e eventos empresariais personalizados, desenhados para fortalecer equipas, melhorar a comunicação e promover o espírito de liderança.
+                </p>
+                <p class="reveal">
+                    <strong>Para organizar team buildings, eventos empresariais ou outras experiências personalizadas, entre em contacto connosco.</strong> Trabalhamos consigo para criar uma proposta à medida das necessidades da sua empresa ou organização.
+                </p>
+                
+                <div class="team-building-features">
+                    <div class="tb-feature reveal">
+                        <div class="icon">🤝</div>
+                        <h4>Trabalho em Equipa</h4>
+                        <p>Atividades que promovem colaboração</p>
+                    </div>
+                    <div class="tb-feature reveal">
+                        <div class="icon">💡</div>
+                        <h4>Estratégia</h4>
+                        <p>Desenvolva pensamento tático</p>
+                    </div>
+                    <div class="tb-feature reveal">
+                        <div class="icon">🎯</div>
+                        <h4>Liderança</h4>
+                        <p>Potencialize capacidades de liderança</p>
+                    </div>
+                    <div class="tb-feature reveal">
+                        <div class="icon">⚡</div>
+                        <h4>Motivação</h4>
+                        <p>Aumente o engagement da equipa</p>
+                    </div>
+                </div>
+                
+                <a href="#contacto" class="btn btn-primary">Pedir Proposta Personalizada</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY CHOOSE US SECTION ========== -->
+    <section class="section why-choose">
+        <div class="container">
+            <h2 class="section-title">Porquê Escolher a NAMIRA?</h2>
+            <p class="section-subtitle">O que nos diferencia</p>
+            
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="icon">⭐</div>
+                    <h3>Experiência</h3>
+                    <p>5 anos de organização de eventos e jogos de paintball com centenas de clientes satisfeitos.</p>
+                </div>
+                
+                <div class="why-card reveal">
+                    <div class="icon">🛡️</div>
+                    <h3>Diversão Segura</h3>
+                    <p>Equipamento certificado, instrutores qualificados e protocolos de segurança rigorosos.</p>
+                </div>
+                
+                <div class="why-card reveal">
+                    <div class="icon">🎯</div>
+                    <h3>Eventos Personalizados</h3>
+                    <p>Criamos experiências à medida para cada tipo de cliente e ocasião especial.</p>
+                </div>
+                
+                <div class="why-card reveal">
+                    <div class="icon">👥</div>
+                    <h3>Para Todos</h3>
+                    <p>Soluções para grupos, empresas, aniversários, jovens, adultos e forças de segurança.</p>
+                </div>
+                
+                <div class="why-card reveal">
+                    <div class="icon">🌳</div>
+                    <h3>Diferentes Ambientes</h3>
+                    <p>Campos variados que oferecem experiências únicas de jogo e estratégia.</p>
+                </div>
+                
+                <div class="why-card reveal">
+                    <div class="icon">🏆</div>
+                    <h3>Organização Profissional</h3>
+                    <p>Cuidamos de todos os detalhes para que se preocupe apenas em se divertir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY SECTION ========== -->
+    <section class="section gallery" id="galeria">
+        <div class="container">
+            <h2 class="section-title">Momentos de Ação</h2>
+            <p class="section-subtitle">Adrenalina e diversão capturadas</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="images/gallery-1.jpg" alt="Jogo de paintball">
+                    <div class="gallery-overlay">
+                        <p>Ação e estratégia</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/gallery-2.jpg" alt="Team building paintball">
+                    <div class="gallery-overlay">
+                        <p>Team building</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/gallery-3.jpg" alt="Aniversário paintball">
+                    <div class="gallery-overlay">
+                        <p>Aniversários inesquecíveis</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/gallery-4.jpg" alt="Grupo paintball">
+                    <div class="gallery-overlay">
+                        <p>Diversão em grupo</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/gallery-5.jpeg" alt="Evento corporativo">
+                    <div class="gallery-overlay">
+                        <p>Eventos corporativos</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="images/gallery-6.jpeg" alt="Adrenalina paintball">
+                    <div class="gallery-overlay">
+                        <p>Pura adrenalina</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA SECTION ========== -->
+    <section class="section final-cta">
+        <div class="container">
+            <h2 class="reveal">Pronto para viver a experiência NAMIRA Paintball?</h2>
+            <p class="reveal">Reserve já a sua aventura e crie memórias inesquecíveis!</p>
+            <div class="hero-buttons reveal">
+                <a href="#contacto" class="btn btn-secondary">Pedir Orçamento</a>
+                <a href="#contacto" class="btn btn-secondary">Enviar Mensagem</a>
+                <a href="https://www.instagram.com/namira_paintball_cv/" target="_blank" class="btn btn-secondary">Ver Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="section contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Entre em Contacto</h2>
+            <p class="section-subtitle">Estamos prontos para organizar a sua experiência</p>
+            
+            <div class="contact-container">
+                <div class="contact-info reveal">
+                    <h3>Fale Connosco</h3>
+                    <p>Tem alguma dúvida ou quer reservar um evento? Entre em contacto connosco através dos meios abaixo. Respondemos rapidamente!</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="icon">✉️</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>comercial.namirapaintball@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 20px; color: var(--color-dark);">Siga-nos nas Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/namira_paintball_cv/" target="_blank" class="social-link" title="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/NaMiraPaintball" target="_blank" class="social-link" title="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form reveal">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nome">Nome *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipo">Tipo de Evento</label>
+                            <select id="tipo" name="tipo">
+                                <option value="">Selecione uma opção</option>
+                                <option value="jogo-recreativo">Jogo Recreativo</option>
+                                <option value="aniversario">Aniversário</option>
+                                <option value="team-building">Team Building</option>
+                                <option value="evento-corporativo">Evento Corporativo</option>
+                                <option value="evento-privado">Evento Privado</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem *</label>
+                            <textarea id="mensagem" name="mensagem" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary form-submit">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="images/logo.jpeg" alt="NAMIRA Paintball" class="footer-logo">
+                    <p>Adrenalina, estratégia e diversão. Organização de jogos de paintball, team buildings e eventos inesquecíveis em Cabo Verde.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#campos">Campos</a></li>
+                        <li><a href="#precos">Preçário</a></li>
+                        <li><a href="#servicos">Experiências</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Experiências</h3>
+                    <ul class="footer-links">
+                        <li><a href="#servicos">Jogos Recreativos</a></li>
+                        <li><a href="#servicos">Team Buildings</a></li>
+                        <li><a href="#servicos">Aniversários</a></li>
+                        <li><a href="#servicos">Eventos Corporativos</a></li>
+                        <li><a href="#servicos">Eventos Privados</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p style="margin-bottom: 10px;">
+                        <strong>Email:</strong><br>
+                        comercial.namirapaintball@gmail.com
+                    </p>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="https://www.instagram.com/namira_paintball_cv/" target="_blank" class="social-link">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/NaMiraPaintball" target="_blank" class="social-link">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 NAMIRA Paintball. Todos os direitos reservados. Organização de jogos e eventos - não vendemos equipamento.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== MOBILE MENU TOGGLE ==========
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+
+        // ========== NAVBAR SCROLL EFFECT ==========
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========== SCROLL REVEAL ANIMATION ==========
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 100;
+
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // ========== PRICING TABS ==========
+        const pricingTabs = document.querySelectorAll('.pricing-tab');
+        const pricingContents = document.querySelectorAll('.pricing-content');
+
+        pricingTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                pricingTabs.forEach(t => t.classList.remove('active'));
+                pricingContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // ========== CONTACT FORM SUBMISSION ==========
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const tipo = document.getElementById('tipo').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            // Create mailto link
+            const subject = `Pedido de Informação - ${tipo || 'Geral'}`;
+            const body = `Nome: ${nome}%0D%0AEmail: ${email}%0D%0ATelefone: ${telefone}%0D%0ATipo de Evento: ${tipo}%0D%0A%0D%0AMensagem:%0D%0A${mensagem}`;
+            const mailtoLink = `mailto:comercial.namirapaintball@gmail.com?subject=${subject}&body=${body}`;
+
+            // Open email client
+            window.location.href = mailtoLink;
+
+            // Optional: Show confirmation message
+            alert('A abrir o seu cliente de email. Obrigado pelo seu interesse!');
+        });
+
+        // ========== SMOOTH SCROLL FOR ALL LINKS ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ========== ANIMATED COUNTERS (Optional Enhancement) ==========
+        // This can be used to animate numbers when they come into view
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('[data-count]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        };
+
+        // ========== PAGE LOAD ANIMATIONS ==========
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+
+</body>
+</html>
